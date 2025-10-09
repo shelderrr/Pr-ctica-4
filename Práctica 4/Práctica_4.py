@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox
 
-## Definición de funciones
+## Definiciï¿½n de funciones
 def limpiar_campos():
     tbNombre.delete(0, tk.END)
     tbApellidos.delete(0, tk.END)
@@ -30,7 +30,7 @@ def guardar_valores():
     # Guardar los datos en el archivo TXT
     with open("302024Datos.txt", "w") as archivo:
         archivo.write(datos + "\n")
-    # Mostrar mensaje de confirmación
+    # Mostrar mensaje de confirmaciï¿½n
     messagebox.showinfo("Informacion", "Datos guardados con exito: \n\n" + datos)
     tbNombre.delete(0, tk.END)
     tbApellidos.delete(0, tk.END)
@@ -39,7 +39,7 @@ def guardar_valores():
     tbTelefono.delete(0, tk.END)
     var_genero.set(0)
 
-### Creación de Ventana
+### Creaciï¿½n de Ventana
 ventana = tk.Tk()
 ventana.geometry("520x580")
 ventana.title("Formulario V1.0")
@@ -47,7 +47,7 @@ ventana.title("Formulario V1.0")
 ### Crear variable para el RadioButton
 var_genero = tk.IntVar()
 
-### Creación de etiquetas y campos de entrada
+### Creaciï¿½n de etiquetas y campos de entrada
 lbNombre = tk.Label(ventana, text="Nombres :")
 lbNombre.pack()
 tbNombre = tk.Entry()
@@ -80,12 +80,12 @@ rbHombre.pack()
 rbMujer = tk.Radiobutton(ventana, text="Mujer", variable=var_genero, value=2)
 rbMujer.pack()
 
-### Creación de Botones
+### Creaciï¿½n de Botones
 btnBorrar = tk.Button(ventana, text="Borrar valores", command=borrar_fun)
 btnBorrar.pack()
 
 btnGuardar = tk.Button(ventana, text="Guardar", command=guardar_valores)
 btnGuardar.pack()
 
-### Ejecución de ventana
+### Ejecuciï¿½n de ventana
 ventana.mainloop()

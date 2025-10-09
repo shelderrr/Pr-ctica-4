@@ -1,0 +1,6 @@
+Nombres: 
+Apellidos: 
+Edad:  anos
+Estatura: 
+Telefonos: 
+
