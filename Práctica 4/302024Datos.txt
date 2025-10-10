@@ -1,6 +1,6 @@
-Nombres: 
-Apellidos: 
-Edad:  anos
-Estatura: 
-Telefonos: 
+Nombres: Amigo
+Apellidos: Conde
+Edad: 12 anos
+Estatura: 1.4
+Telefonos: 9613229706
 

@@ -1,5 +1,24 @@
 import tkinter as tk
 from tkinter import messagebox
+import mysql.connector #Libreria para conexión de base de datos
+
+def insertarregistro(nombre, apellidos, estatura, edad, telefono, genero):
+   try:
+       conexion= mysql.connector.Connect(
+           host="localhost",
+           user="root",
+           password="",
+           database="formularioAvanzada",
+           port="3007")
+       cursor= conexion.cursor()
+       stringQuery = "INSERT INTO registro_usuarios(nombre, apellidos, estatura, edad, telefono, genero) VALUES(%s, %s, %s, %s, %s, %s)"
+       valores = "nombre, apellidos, estatura, edad, telefono, genero"
+       cursor.execute(stringQuery, valores)
+       conexion.commit()
+       conexion.close()
+       messagebox.showinfo("Insercion correcta a la base de datos", "Los datos fueron guardados")
+   except mysql.connector.Error as err:
+       messagebox.showerror("Error de conexión a la base de datos", f"El error encontrado es: {err}")
 
 ## Definici�n de funciones
 def limpiar_campos():
@@ -38,6 +57,7 @@ def guardar_valores():
     tbEstatura.delete(0, tk.END)
     tbTelefono.delete(0, tk.END)
     var_genero.set(0)
+    insertarregistro(nombre, apellidos, estatura, edad, telefono, genero)
 
 ### Creaci�n de Ventana
 ventana = tk.Tk()
